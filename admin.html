@@ -165,7 +165,7 @@
   <div class="totals">
     <div class="total-block">
       <div class="total-num" id="bossCount">0</div>
-      <div class="total-label">/ 28 Bosses</div>
+      <div class="total-label">/ 19 Bosses</div>
     </div>
     <div class="divider">+</div>
     <div class="total-block">
@@ -180,7 +180,7 @@
     <div class="divider">=</div>
     <div class="total-block">
       <div class="total-num" id="totalCount">0</div>
-      <div class="total-label">/ 37 Total</div>
+      <div class="total-label">/ 28 Total</div>
     </div>
   </div>
 
@@ -219,7 +219,7 @@
       {
         title: "Inkwell Hell — Bosses",
         key: "bosses",
-        items: ["Tipsy Troop", "Chips Bettigan", "Mr. Wheezy", "Pip and Dot", "Hopus Pocus", "Phear Lap", "Pirouletta", "Mangosteen", "Mr. Chimes", "King Dice", "The Devil"],
+        items: ["King Dice", "The Devil"],
         offset: 17,
         type: "boss"
       },
@@ -239,6 +239,8 @@
       }
     ];
 
+    const BOSS_TOTAL = SECTIONS.filter(s => s.type === 'boss').reduce((n, s) => n + s.items.length, 0);
+
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const bossesRef = ref(db, 'cuphead/bosses');
@@ -256,7 +258,7 @@
     }
 
     function syncCounts() {
-      const bc = Object.values(bossState).filter(Boolean).length;
+      const bc = Object.entries(bossState).filter(([k, v]) => v && Number(k) < BOSS_TOTAL).length;
       const rc = Object.values(rgState).filter(Boolean).length;
       const mc = Object.values(mausState).filter(Boolean).length;
       document.getElementById('bossCount').textContent = bc;
